@@ -1,0 +1,555 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>DDF Co-Funder Network</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a briefing exhibit for colleagues
+   IDEA the partner pages of a foundation annual report: who sits at the table, and where the money flows
+   PICTURE two views: a force network of co-funders around DDF, and a Sankey of partners to programs to program areas
+   COLOUR white ground, ink #14161a, deep teal for DDF, six program-area hues on marks only
+   TYPE Libre Caslon Text titles + Inter
+   LAYOUT title and key figures on top, view switch, shared filters, then the view's chart with its detail panel; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e9ecee);--mut:light-dark(#5d636b,#9aa3a8);--rule:light-dark(#e3e5e8,#24302f);--soft:light-dark(#f5f6f7,#131d1f);--hub:light-dark(#0b5d63,#3fa3a8);
+--arts:light-dark(#257de0,#338ced);--env:light-dark(#008a17,#0aac23);--med:light-dark(#f47230,#e76624);--child:light-dark(#f2a600,#d28e05);--bridge:light-dark(#6a4ce2,#9887ef);--cross:light-dark(#6b7280,#a3aab4);--multi:light-dark(#8a8f98,#7d838c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.card .rank .nm{white-space:normal}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{max-width:1320px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.band{padding-block:28px 6px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font:400 clamp(30px,3.6vw,44px)/1.08 "Libre Caslon Text",Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--mut);margin:0;max-width:62ch}
+.lede b{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));border-top:1px solid var(--ink)}
+.kpi{padding:10px 12px 0 0}
+.kpi b{display:block;font:400 30px/1.1 "Libre Caslon Text",Georgia,serif;white-space:nowrap}
+.kpi span{color:var(--mut);font-size:13px}
+.views{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.vbtn{appearance:none;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer;text-align:left;font:inherit;min-width:200px}
+.vbtn b{display:block;font-weight:600;font-size:15px}
+.vbtn span{font-size:12px;color:var(--mut)}
+.vbtn[aria-selected=true]{border-color:var(--hub);box-shadow:inset 0 0 0 1px var(--hub)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--rule);margin-top:14px}
+.tab{appearance:none;border:0;background:none;color:var(--mut);font:500 14px Inter,sans-serif;padding:10px 12px;border-bottom:2px solid transparent;cursor:pointer;display:flex;align-items:center;gap:7px;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-block:12px;font-size:13px;color:var(--mut)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{appearance:none;border:0;background:none;color:var(--mut);font:500 13px Inter,sans-serif;padding:6px 10px;cursor:pointer;min-height:32px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=range]{accent-color:var(--hub);width:150px}
+input[type=search],select{font:16px Inter,sans-serif;padding:5px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=search]{width:190px}
+.play{appearance:none;border:1px solid var(--rule);background:none;color:var(--ink);border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:12px}
+label.chk{display:flex;gap:6px;align-items:center;cursor:pointer}
+.yr{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;width:3em}
+.vctrl{border-top:1px solid var(--rule)}
+main.band{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding-bottom:8px}
+.fig{position:relative;height:min(68vh,640px);min-height:440px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;font:12px Inter,sans-serif;fill:var(--ink);pointer-events:none}
+.node{cursor:pointer;transition:opacity .2s}
+.node path,.node circle{stroke:var(--bg);stroke-width:1.5px}
+.edge{stroke:var(--mut);stroke-opacity:.38;fill:none;transition:opacity .2s}
+.tie{stroke:var(--mut);stroke-opacity:.14}
+.dim{opacity:.1}
+.hot{stroke:var(--ink)!important;stroke-opacity:.85!important}
+.selnode .ring{stroke:var(--ink)!important;stroke-width:3px!important}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:6px;max-width:300px;opacity:0;transition:opacity .12s;z-index:9}
+.hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mut)}
+.ctx{position:absolute;left:12px;right:12px;top:10px;font-size:13px;line-height:1.4;background:var(--bg);border:1px solid var(--rule);border-left:3px solid var(--hub);border-radius:6px;padding:8px 10px;max-width:560px}
+aside{border:1px solid var(--rule);border-radius:8px;padding:16px;height:min(68vh,640px);min-height:440px;overflow:auto}
+aside h2,.card h2{font:400 22px/1.2 "Libre Caslon Text",Georgia,serif;margin:0 0 4px}
+aside h3,.card h3{font:600 13px Inter,sans-serif;margin:18px 0 6px;color:var(--mut)}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.rank{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:6px 4px;border-radius:5px;cursor:pointer}
+.rank:hover{background:var(--soft)}
+.rank .nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.rank .v{font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.bar{grid-column:1/-1;height:4px;background:var(--soft);border-radius:2px}
+.bar i{display:block;height:100%;background:var(--hub);border-radius:2px}
+.prog{border-top:1px solid var(--rule);padding:9px 0;font-size:13px}
+.prog a,.lnk{color:var(--ink);font-weight:600;text-decoration:none}
+.prog a:hover{text-decoration:underline}
+.meta{color:var(--mut)}
+.back,.jump{appearance:none;border:0;background:none;color:var(--hub);font:500 13px Inter,sans-serif;padding:0;cursor:pointer;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:12px;border:1px solid var(--rule);border-radius:99px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;background:none;color:var(--ink)}
+.web{display:inline-block;margin:2px 0 8px;color:var(--hub);font-weight:500;font-size:13px;text-decoration:none}
+.web:hover{text-decoration:underline}
+.why{font-size:13px;background:var(--soft);border-radius:6px;padding:8px 10px;margin:10px 0 0}
+.via{font-size:12px;color:var(--mut);margin-top:4px}
+.how{font-size:14px;line-height:1.5;margin:4px 0 12px;padding:10px 14px;background:var(--soft);border-radius:8px;max-width:110ch}
+.how b{font-weight:600}
+.src{font-size:13px;border-top:1px solid var(--rule);margin-top:14px;padding-top:10px}
+.src a{color:var(--hub)}
+.flag{font-size:12px;color:var(--mut);background:var(--soft);border-radius:4px;padding:2px 6px;display:inline-block;margin-top:4px}
+.tl{width:100%;padding-block:4px}
+.tlhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tlt{font-size:14px;color:var(--ink)}
+.tlt b{font-weight:600;font-variant-numeric:tabular-nums}
+.tltrack{position:relative}
+.hist,.ticks{position:relative;margin:0 8px}
+.hist{height:34px}
+.hist i{position:absolute;bottom:0;transform:translateX(-50%);border-radius:2px 2px 0 0;background:var(--rule);cursor:pointer;min-height:2px}
+.hist i.on{background:var(--hub)}
+.hist i:hover{outline:2px solid var(--ink)}
+.ticks{height:26px}
+.ticks span{position:absolute;top:0;width:1px;height:5px;background:var(--mut);transform:translateX(-50%)}
+.ticks span.mj{height:9px;background:var(--ink)}
+.ticks em{position:absolute;top:10px;transform:translateX(-50%);font:12px Inter,sans-serif;font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}
+.ticks em.cur{color:var(--ink);font-weight:600}
+#year{appearance:none;-webkit-appearance:none;width:100%;height:16px;margin:2px 0;background:transparent;display:block}
+#year::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--hub) var(--p,100%),var(--rule) var(--p,100%))}
+#year::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--hub) var(--p,100%),var(--rule) var(--p,100%))}
+#year::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--hub);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--hub);margin-top:-6px;cursor:grab}
+#year::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--hub);border:2px solid var(--bg);cursor:grab}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--mut);padding-block:10px 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:8px;border-radius:2px;display:inline-block}
+.skwrap{border:1px solid var(--rule);border-radius:8px;overflow-x:auto;overflow-y:hidden}
+#sk{position:relative;min-width:620px}
+#sk svg{display:block;width:100%}
+.lk{fill:none;transition:stroke-opacity .15s}
+.sn{cursor:pointer}
+.skgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding-bottom:8px}
+.card{border:1px solid var(--rule);border-radius:8px;padding:16px;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--mut);border-bottom:1px solid var(--ink);padding:8px 8px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:8px;vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.sel{background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+th.n{text-align:right}
+.scroll{overflow-x:auto}
+section.band{padding-block:18px 48px}
+section h2{font:400 24px/1.2 "Libre Caslon Text",Georgia,serif;margin:0 0 4px}
+.note{font-size:12px;color:var(--mut);margin-top:10px;max-width:95ch}
+.tag{font-size:11px;border-radius:4px;padding:1px 5px;background:var(--soft);color:var(--mut);white-space:nowrap}
+@media(max-width:900px){header.band{grid-template-columns:1fr}main.band,.skgrid{grid-template-columns:1fr}aside{height:auto;max-height:none}.card{position:static;max-height:none}}
+@media(max-width:600px){.fig{height:520px}input[type=search]{width:100%}.grp.s{width:100%}.vbtn{min-width:0;flex:1}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
+</style>
+
+<header class="band">
+  <div>
+    <h1 id="h1">Who the Doris Duke Foundation funds alongside</h1>
+    <p class="lede" id="lede"></p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<div class="band">
+  <div class="views" role="tablist">
+    <button class="vbtn" role="tab" data-v="partners" aria-selected="true"><b>Partners</b><span>Network of co-funders around DDF</span></button>
+    <button class="vbtn" role="tab" data-v="programs" aria-selected="false"><b>Programs</b><span>Money flows: partners → programs → areas</span></button>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="ctrl">
+    <div class="tl">
+      <div class="tlhead"><button class="play" id="play" aria-label="Play timeline">▶</button><span class="tlt">Showing programs started <b>1999</b> – <b id="yrv">2026</b></span><span class="meta" id="tlc"></span></div>
+      <div class="tltrack"><div class="hist" id="hist"></div><input type="range" id="year" min="1999" max="2026" value="2026" aria-label="Show programs started through year"><div class="ticks" id="ticks"></div></div>
+    </div>
+  </div>
+  <div class="ctrl vctrl" id="nctrl">
+    <div class="grp s"><input type="search" id="q" placeholder="Find a funder" list="fl" aria-label="Find a funder"><datalist id="fl"></datalist></div>
+  </div>
+  <div class="ctrl vctrl" id="sctrl" hidden>
+    <div class="grp"><span>Flow width</span><div class="seg" id="wmode"><button data-w="usd" aria-pressed="true">Dollars</button><button data-w="cnt" aria-pressed="false">Number of partnerships</button></div></div>
+    <div class="grp"><span>Partners shown</span><select id="topn" aria-label="Partners shown"><option value="12">Top 12</option><option value="20" selected>Top 20</option><option value="40">Top 40</option><option value="999">All</option></select></div>
+  </div>
+</div>
+
+<div id="vpartners">
+<div class="band"><p class="how" id="howp"></p></div>
+<main class="band">
+  <div>
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Network of DDF co-funders"></svg><div class="ctx" id="ctx" hidden></div><div class="hint">Hover to trace partners · click for details · drag to rearrange</div></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <aside id="panel"></aside>
+</main>
+</div>
+
+<div id="vprograms" hidden>
+  <div class="band"><p class="how">Read left to right: <b>funders</b> → the <b>programs</b> they paid into → the <b>DDF program area</b> each program belongs to. The wider the band, the more money. Solid bands are amounts reported by a source; faint bands are estimates or undisclosed. Hover any band for the figure, or click a name for details and sources.</p></div>
+  <div class="band skgrid">
+    <div>
+      <div class="skwrap"><div id="sk"></div></div>
+      <div class="legend" id="sklegend"></div>
+    </div>
+    <div class="card" id="skd"></div>
+  </div>
+</div>
+
+<section class="band">
+  <h2 id="tt">Programs in view</h2>
+  <p class="sub">Click a row to highlight it in the current view.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Program</th><th>Area</th><th>Structure</th><th class="n">Start</th><th class="n">Program size</th><th class="n">Co-funders</th><th>Status</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="note"><b>What’s included.</b> Programs where DDF and at least one other funder put money into the same program. Two coordinated pledges, where each funder granted its own money (the 2020 five-foundation payout pledge and the 2018 Natural Climate Solutions pledge), are excluded here and listed in the spreadsheet. <b>How amounts work.</b> Funders rarely publish their share of a joint program. In the Programs view, a flow is the <b>reported</b> amount where one exists (for example DDF’s $21.8M and Mellon’s $6.8M to MAP Fund). Otherwise it is an <b>estimate</b>: the program’s undisclosed remainder split equally among funders whose share is unknown. Where no program size is reported at all, the flow is <b>not disclosed</b> and drawn at a minimum width so the connection stays visible. Hover any flow to see which. In the Partners view, edge weight is the combined size of programs shared with DDF. <b>Sources.</b> Every program links to its sources (DDF pages and partner releases, compiled Dec 2026). They were found through web search; the pages themselves have not yet been opened to check exact quotes, so treat amounts as provisional until they are.</p>
+</section>
+<div class="tip" id="tip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3-sankey/0.12.3/d3-sankey.min.js"></script>
+<script>
+{
+const MEL="Mellon Foundation",FORD="Ford Foundation",HEW="Hewlett Foundation",PACK="Packard Foundation",MAC="MacArthur Foundation",MOORE="Moore Foundation",ROCK="Rockefeller Foundation",NEA="National Endowment for the Arts",GIL="Howard Gilman Foundation",NYCT="New York Community Trust",WAR="Andy Warhol Foundation",MOZ="Mozilla Foundation",AHA="American Heart Association",BWF="Burroughs Wellcome Fund",ACS="American Cancer Society",DANA="Dana Foundation",DON="Donaghue Foundation",HIL="Hilton Foundation",AVIV="Aviv Foundation",JT="Jane's Trust",RKM="Richard King Mellon Foundation",LYN="Lyndhurst Foundation",PEW="Pew Charitable Trusts",SUR="Surdna Foundation",WAL="Walder Foundation";
+const P=[
+{n:"National Dance Project",a:"Arts",t:"C",y:1999,tot:51.5,s:"Ending 2026",d:"NEFA production and touring grants for contemporary dance.",f:[MEL,"MetLife Foundation",NEA,"French Embassy / FACE","Aliad Fund","Barr Foundation"],u:"https://www.nefa.org/grants/grant-programs/national-dance-project"},
+{n:"National Theater Project",a:"Arts",t:"C",y:2017,tot:19.5,s:"Active",d:"NEFA creation and touring grants for devised and ensemble theater.",f:[MEL],u:"https://www.nefa.org/node/9882"},
+{n:"MAP Fund",a:"Arts",t:"P",y:2008,tot:40,s:"Completed",d:"Project grants for new live performance; DDF was primary funder ($21.8M).",f:[MEL,ROCK,"Jerome Foundation",GIL,WAL,NEA,"New York State","New York City"],u:"https://mapfund.org/about/history"},
+{n:"Jazz Road",a:"Arts",t:"C",y:2018,tot:null,s:"Active",d:"South Arts touring and creative grants for jazz artists; DDF $3.5M lead.",f:[MEL],u:"https://www.mellon.org/grant-details/south-arts-inc.-20450733"},
+{n:"NPN Creation & Development Fund",a:"Arts",t:"C",y:2017,tot:null,s:"Active",d:"National Performance Network co-commissioning fund.",f:[MEL,NEA],u:"https://npnweb.org/announcing-the-2026-creation-fund-artists/"},
+{n:"Artist Relief",a:"Arts",t:"P",y:2020,tot:20,s:"Completed",d:"$5,000 COVID emergency grants to artists; DDF gave $500K.",f:[MEL,WAR],u:"https://hyperallergic.com/553264/artist-relief/"},
+{n:"Dance/NYC Coronavirus Dance Relief Fund",a:"Arts",t:"P",y:2020,tot:null,s:"Completed",d:"Relief for NYC dance organizations and freelance dance workers.",f:[NYCT,GIL,"Booth Ferris Foundation","Stavros Niarchos Foundation",FORD,"Geraldine R. Dodge Foundation","Jerome Robbins Foundation","Harkness Foundation for Dance","Mertz Gilmore Foundation"],u:"https://www.dance.nyc/COVID-19/Relief-Fund/2020"},
+{n:"Mosaic Network and Fund",a:"Arts",t:"P",y:2021,tot:4.5,s:"Paused",d:"Participatory fund for ALAANA arts groups in NYC; DDF $500K.",f:[MEL,SUR,"Laurie M. Tisch Illumination Fund",NYCT],u:"https://thenytrust.org/collaborative-fund/mosaic-network-and-fund"},
+{n:"Artists Make Technology",a:"Arts",t:"P",y:2026,tot:6.5,s:"Active",d:"Grants and technical support for performing artists working with technology.",f:[MOZ,HEW,FORD],u:"https://www.mozillafoundation.org/en/what-we-do/artists-make-technology/"},
+{n:"Technology Infrastructure Grants",a:"Arts",t:"C",y:2026,tot:4,s:"Active",d:"Joint grants for performing-arts technology infrastructure.",f:[FORD],u:"https://www.dorisduke.org/news/doris-duke-foundation-announces-new-grants-supporting-technology-infrastructure-in-the-performing-arts"},
+{n:"United States Artists endowment",a:"Arts",t:"C",y:2016,tot:20,s:"Completed",d:"$20M endowment campaign for USA Fellowships; DDF $1M.",f:[FORD,ROCK,"Knight Foundation"],u:"https://news.artnet.com/art-world/united-states-artists-20million-ford-foundation-476891"},
+{n:"Creative Capital artist grants",a:"Arts",t:"P",y:2000,tot:null,s:"Active",d:"Multi-donor project grants to artists.",f:[WAR],u:"https://blog.creative-capital.org/2012/04/partnering-with-ddcf-to-bring-a-new-program-to-life/"},
+{n:"Advancing Indigenous Performance",a:"Arts",t:"C",y:2018,tot:null,s:"Active",d:"Western Arts Alliance support for Indigenous performing artists.",f:[MEL,NEA,"Native Arts & Cultures Foundation","Miller Foundation"],u:"https://www.westarts.org/aip"},
+{n:"New Music USA Creator Development Fund",a:"Arts",t:"P",y:2021,tot:null,s:"Unconfirmed",d:"Pooled regranting for music creators.",f:[GIL,"Amphion Foundation"],u:"https://www.newmusicusa.org/?p=410485"},
+{n:"First Peoples Fund fellowships",a:"Arts",t:"C",y:2018,tot:null,s:"Active",d:"Fellowships for Native artists; DDF $300K (2018), $500K (2020).",f:[MEL,"HRK Foundation"],u:"https://www.mellon.org/grant-details/first-peoples-fund-20454473"},
+{n:"Center Stage",a:"Building Bridges",t:"C",y:2012,tot:null,s:"Completed",d:"U.S. tours by performing artists from Muslim-majority and other countries.",f:["U.S. Department of State","Asian Cultural Council","Henry Luce Foundation","Trust for Mutual Understanding","Robert Sterling Clark Foundation"],u:"https://www.nefa.org/node/8087"},
+{n:"Tribal Nations Conservation Pledge",a:"Environment",t:"P",y:2023,tot:102.5,s:"Active",d:"Pooled support for tribal-led conservation; DDF about $32M.",f:["Alaska Conservation Foundation","Christensen Fund","Decolonizing Wealth Project",MOORE,"Grousemont Foundation",HEW,"The Conservation Alliance"],u:"https://www.dorisduke.org/news/doris-duke-foundation-and-partners-announce-over-100-million-for-tribal-led-conservation"},
+{n:"Appalachian Landscapes Protection Fund",a:"Environment",t:"P",y:2020,tot:18,s:"Active",d:"Protects climate-resilient Appalachian forests; DDF $6M.",f:[LYN,"Tucker Foundation","Riverview Foundation","William Penn Foundation",JT,RKM],u:"https://weconservepa.org/blog/open-space-institute-expands-appalachian-landscapes-protection-fund-to-support-conservation-of-climate-critical-pennsylvania-forests/"},
+{n:"Pacific NW Resilient Landscapes",a:"Environment",t:"P",y:2019,tot:5,s:"Active",d:"Climate-resilient land protection in OR, WA, ID; DDF ~$5.3M seed.",f:["Oregon Community Foundation","Seattle Foundation","Idaho Community Foundation"],u:"https://oregoncf.org/community-impact/impact-areas/land-and-nature/pacific-nw-resilient-landscape-initiative/"},
+{n:"Southeast Resilient Landscapes Fund",a:"Environment",t:"P",y:2017,tot:12,s:"Completed",d:"Regrants and loans for land protection in the Southeast; DDF $6.2M.",f:[LYN,"Benwood Foundation","Merck Family Fund"],u:"https://www.openspaceinstitute.org/news/southeast-targeted-for-conservation-funding"},
+{n:"Land and Climate Grant Program",a:"Environment",t:"C",y:2017,tot:null,s:"Active",d:"Climate planning grants and training for land trusts.",f:[JT,"J.M. Kaplan Fund","Volgenau Foundation"],u:"https://landtrustalliance.org/newsroom/press-releases/land-trust-alliance-open-space-institute-award-2024-grants-to-accelerate-climate-planning-nation-wide"},
+{n:"Landscape Conservation Catalyst Fund",a:"Environment",t:"P",y:2019,tot:1,s:"Active",d:"Small grants to landscape conservation partnerships.",f:[HEW],u:"https://largelandscapes.org/news/catalyst-fund-2024"},
+{n:"Terrafirma / Conservation Defense",a:"Environment",t:"C",y:2011,tot:4,s:"Completed",d:"Launch capital for an insurance pool defending conservation easements.",f:[PACK,RKM],u:"https://landmap.packard.org/?p=41"},
+{n:"Climate Resilience Fund",a:"Environment",t:"P",y:2017,tot:null,s:"Active",d:"Pooled fund for climate-resilience field-building.",f:[MAC,MOORE,"Walton Family Foundation","Wells Fargo","Kresge Foundation"],u:"https://www.influencewatch.org/non-profit/climate-resilience-fund/"},
+{n:"Energy Foundation partnership",a:"Environment",t:"P",y:2007,tot:null,s:"Completed",d:"Pooled clean-energy funding in the U.S. and China; DDF $21M.",f:[HEW,PACK,MAC,ROCK,PEW],u:"https://www.ddcf.org/globalassets/news-and-publications/imported-news-and-publications/2007energyfdnpressreleasefinal.pdf"},
+{n:"Natural Climate Solutions pledge",a:"Environment",t:"K",y:2018,tot:459,s:"Completed",d:"Joint $459M pledge for forests and lands; DDF $20M.",f:["ClimateWorks Foundation",PACK,FORD,MOORE,MAC,"Mulago Foundation",ROCK],u:"https://nature4climate.org/foundations-alliance-commits-459m-to-support-of-forests-lands-and-rights-for-climate-change-goals/"},
+{n:"Northern Forest Protection Fund",a:"Environment",t:"P",y:2000,tot:12,s:"Completed",d:"Matching capital to protect forests in ME, NH, VT, NY.",f:[SUR,JT,"Overhills Foundation","Davis Foundation"],u:"https://www.openspaceinstitute.org/news/new-fund-protects-working-forestsand-ecological-preserves-in-the-northern-forest"},
+{n:"Climate-Smart Forestry",a:"Environment",t:"C",y:2025,tot:null,s:"Active",d:"Climate-smart forestry grants and training; DDF $800K+.",f:["USDA Forest Service","Environment and Climate Change Canada"],u:"https://forests.org/doris-duke-foundation-funding/"},
+{n:"COVID-19 Fund to Retain Clinical Scientists",a:"Medical Research",t:"C",y:2021,tot:12.1,s:"Completed",d:"Grants to 22 medical schools to retain early-career researchers.",f:[AHA,BWF,"Rita Allen Foundation",WAL,"John Templeton Foundation"],u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9711869"},
+{n:"Doris Duke–Damon Runyon Clinical Investigator",a:"Medical Research",t:"C",y:2010,tot:null,s:"Ongoing",d:"Jointly funded cancer physician-scientist awards.",f:["Damon Runyon Cancer Research Foundation"],u:"https://www.ddcf.org/grants/Grant-Recipients/2018-csda"},
+{n:"Pathways for Health Research Collective",a:"Medical Research",t:"C",y:2024,tot:null,s:"Active",d:"Funder coalition for prevention and clinical-care research.",f:[ACS,AHA,BWF,DANA,DON,"Robertson Foundation","Prebys Foundation","Susan G. Komen"],u:"https://dana.org/article/philanthropic-collective-aims-to-improve-disease-prevention-and-care/"},
+{n:"Health Solutions Science in Action",a:"Medical Research",t:"P",y:2026,tot:null,s:"In review",d:"Joint call to scale proven health solutions.",f:[ACS,AHA,BWF,DANA,DON],u:"https://dana.org/article/improving-health-requires-more-than-medicine/"},
+{n:"OPT-In for Families",a:"Child Well-being",t:"C",y:2024,tot:33,s:"Active",d:"Community prevention systems in KY, OR, SC and DC.",f:["The Duke Endowment",AVIV],u:"https://www.dorisduke.org/news/doris-duke-foundation-launches-new-opt-in-for-families-initiative-to-refocus-the-child-welfare-system-on-prevention"},
+{n:"Youth and Families Forward Fund",a:"Child Well-being",t:"P",y:2022,tot:null,s:"Active",d:"Participatory NYC fund to keep families out of child-welfare surveillance.",f:[HIL,"Ira W. DeCamp Foundation","Pinkerton Foundation","Redlich Horwitz Foundation",NYCT],u:"https://www.hiltonfoundation.org/grant/youth-and-families-forward-fund"},
+{n:"Think of Us (Audacious Project)",a:"Child Well-being",t:"P",y:2023,tot:47.5,s:"Active",d:"Youth-led redesign of foster care.",f:["Annie E. Casey Foundation",HIL,AVIV,"Audacious Project donors"],u:"https://www.aecf.org/blog/think-of-us-to-expand-its-efforts-with-investment-from-the-audacious-project"},
+{n:"Pew Home Visiting research",a:"Child Well-being",t:"C",y:2010,tot:null,s:"Completed",d:"Twelve jointly funded studies on home visiting.",f:[PEW,"Children's Services Council of Palm Beach"],u:"https://www.pewtrusts.org/en/archived-projects/home-visiting-campaign"},
+{n:"Humanity AI",a:"Foundation-wide",t:"P",y:2025,tot:500,s:"Active",d:"$500M, five-year coalition so AI serves people and communities.",f:[FORD,"Kapor Foundation","Lumina Foundation",MAC,MEL,MOZ,"Omidyar Network",PACK,"Siegel Family Endowment"],u:"https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai"},
+{n:"NYC COVID-19 Response & Impact Fund",a:"Foundation-wide",t:"P",y:2020,tot:110,s:"Completed",d:"Emergency grants and loans to NYC nonprofits.",f:["Bloomberg Philanthropies","Carnegie Corporation",FORD,MEL,"Altman Foundation","Lily Auchincloss Foundation","Charles H. Revson Foundation","Alleghany Corp."],u:"https://www.mellon.org/news/nyc-covid-19-response-and-impact-fund-issued-usd110m-in-emergency-funds"},
+{n:"Five-foundation payout pledge",a:"Foundation-wide",t:"K",y:2020,tot:1700,s:"Completed",d:"Joint social-bond payout pledge; DDF up to $100M.",f:[FORD,"W.K. Kellogg Foundation",MAC,MEL],u:"https://www.macfound.org/press/press-releases/five-foundations-commit-18-billion-nonprofit-organizations-wake-pandemic"}
+];
+// Official websites (null = no standalone site found)
+const WEB={[MEL]:"https://www.mellon.org",[FORD]:"https://www.fordfoundation.org",[HEW]:"https://hewlett.org",[PACK]:"https://www.packard.org",[MAC]:"https://www.macfound.org",[MOORE]:"https://www.moore.org",[ROCK]:"https://www.rockefellerfoundation.org",[NEA]:"https://www.arts.gov",[GIL]:"https://www.gilmanfoundation.org",[NYCT]:"https://www.thenytrust.org",[WAR]:"https://warholfoundation.org",[MOZ]:"https://foundation.mozilla.org",[AHA]:"https://www.heart.org",[BWF]:"https://www.bwfund.org",[ACS]:"https://www.cancer.org",[DANA]:"https://dana.org",[DON]:"https://donaghue.org",[HIL]:"https://www.hiltonfoundation.org",[AVIV]:null,[JT]:"https://janestrust.org",[RKM]:"https://www.rkmf.org",[LYN]:"https://www.lyndhurstfoundation.org",[PEW]:"https://www.pewtrusts.org",[SUR]:"https://surdna.org",[WAL]:"https://walderfoundation.org",
+"MetLife Foundation":"https://www.metlife.org","French Embassy / FACE":"https://face-foundation.org","Aliad Fund":"https://www.tbf.org","Barr Foundation":"https://www.barrfoundation.org","Jerome Foundation":"https://www.jeromefdn.org","New York State":"https://arts.ny.gov","New York City":"https://www.nyc.gov/site/dcla/index.page","Stavros Niarchos Foundation":"https://www.snf.org","Geraldine R. Dodge Foundation":"https://www.grdodge.org","Jerome Robbins Foundation":"https://jeromerobbins.org","Harkness Foundation for Dance":"https://harknessfoundation.org","Mertz Gilmore Foundation":"https://www.mertzgilmore.org","Laurie M. Tisch Illumination Fund":"https://www.illumination-fund.org","Knight Foundation":"https://knightfoundation.org","Native Arts & Cultures Foundation":"https://www.nativeartsandcultures.org","Miller Foundation":"https://www.millerfound.org","HRK Foundation":"https://hrkfoundation.org","U.S. Department of State":"https://www.state.gov","Asian Cultural Council":"https://www.asianculturalcouncil.org","Henry Luce Foundation":"https://www.hluce.org","Trust for Mutual Understanding":"https://tmuny.org","Robert Sterling Clark Foundation":"https://www.rsclark.org","Alaska Conservation Foundation":"https://alaskaconservation.org","Christensen Fund":"https://www.christensenfund.org","Decolonizing Wealth Project":"https://decolonizingwealth.com","The Conservation Alliance":"https://www.conservationalliance.com","William Penn Foundation":"https://williampennfoundation.org","Oregon Community Foundation":"https://oregoncf.org","Seattle Foundation":"https://www.seattlefoundation.org","Idaho Community Foundation":"https://www.idahocf.org","Benwood Foundation":"https://benwood.org","Merck Family Fund":"https://www.merckff.org","J.M. Kaplan Fund":"https://www.jmkfund.org","Volgenau Foundation":"https://the-volgenau-foundation.squarespace.com","Walton Family Foundation":"https://www.waltonfamilyfoundation.org","Wells Fargo":"https://www.wellsfargo.com","Kresge Foundation":"https://kresge.org","ClimateWorks Foundation":"https://www.climateworks.org","Mulago Foundation":"https://www.mulagofoundation.org","USDA Forest Service":"https://www.fs.usda.gov","Environment and Climate Change Canada":"https://www.canada.ca/en/environment-climate-change.html","Rita Allen Foundation":"https://ritaallen.org","John Templeton Foundation":"https://www.templeton.org","Damon Runyon Cancer Research Foundation":"https://www.damonrunyon.org","Robertson Foundation":"https://www.robertsonfoundation.org","Prebys Foundation":"https://prebysfdn.org","Susan G. Komen":"https://www.komen.org","The Duke Endowment":"https://www.dukeendowment.org","Ira W. DeCamp Foundation":"https://www.jpmorgan.com/private-bank/foundations/decamp","Pinkerton Foundation":"https://www.thepinkertonfoundation.org","Redlich Horwitz Foundation":"https://www.redlichhorwitz.org","Annie E. Casey Foundation":"https://www.aecf.org","Audacious Project donors":"https://www.audaciousproject.org","Children's Services Council of Palm Beach":"https://www.cscpbc.org","Kapor Foundation":"https://kaporfoundation.org","Lumina Foundation":"https://www.luminafoundation.org","Omidyar Network":"https://omidyar.com","Siegel Family Endowment":"https://www.siegelendowment.org","Bloomberg Philanthropies":"https://www.bloomberg.org","Carnegie Corporation":"https://www.carnegie.org","Altman Foundation":"https://www.altman.org","Lily Auchincloss Foundation":"https://www.lilynyc.org","Charles H. Revson Foundation":"https://revsonfoundation.org","Alleghany Corp.":"https://www.alleghany.com","W.K. Kellogg Foundation":"https://www.wkkf.org"};
+const WNOTE={"Aliad Fund":"Aliad Fund is a donor fund held at The Boston Foundation; link goes to the Boston Foundation.","Ira W. DeCamp Foundation":"Administered by J.P. Morgan Private Bank; link goes to its foundation page.","Audacious Project donors":"Anonymous donor pool; link goes to The Audacious Project."};
+
+const DDF="Doris Duke Foundation",UNN="Unnamed other donors";
+// Reported amounts ($M) where sources give them; others are estimated from the remainder
+const KNOWN={"MAP Fund":{[DDF]:21.8,[MEL]:6.8},"Jazz Road":{[DDF]:3.5,[MEL]:2},"Artist Relief":{[DDF]:0.5,[MEL]:5},"Mosaic Network and Fund":{[DDF]:0.5},"United States Artists endowment":{[DDF]:1,[FORD]:10,[ROCK]:1,"Knight Foundation":1},"First Peoples Fund fellowships":{[DDF]:0.8},"Center Stage":{[DDF]:0.3},"Tribal Nations Conservation Pledge":{[DDF]:32},"Appalachian Landscapes Protection Fund":{[DDF]:6},"Pacific NW Resilient Landscapes":{[DDF]:5.3},"Southeast Resilient Landscapes Fund":{[DDF]:6.2},"Energy Foundation partnership":{[DDF]:21},"Natural Climate Solutions pledge":{[DDF]:20},"Climate-Smart Forestry":{[DDF]:0.8,"USDA Forest Service":5},"Five-foundation payout pledge":{[DDF]:100,[FORD]:1000,"W.K. Kellogg Foundation":300,[MAC]:125,[MEL]:200}};
+const HASOTHERS=new Set(["Artist Relief","Dance/NYC Coronavirus Dance Relief Fund","United States Artists endowment","Creative Capital artist grants","New Music USA Creator Development Fund","First Peoples Fund fellowships","Tribal Nations Conservation Pledge","Appalachian Landscapes Protection Fund","Southeast Resilient Landscapes Fund","Terrafirma / Conservation Defense","Energy Foundation partnership","Natural Climate Solutions pledge","NYC COVID-19 Response & Impact Fund"]);
+for(let i=P.length-1;i>=0;i--)if(P[i].t==="K")P.splice(i,1);
+P.forEach(p=>{p.k=KNOWN[p.n]||{};p.o=HASOTHERS.has(p.n);if(p.n==="Five-foundation payout pledge")p.tot=1725;if(p.n==="Pacific NW Resilient Landscapes")p.tot=null});
+const SRC={"National Dance Project": ["https://www.nefa.org/grants/grant-programs/national-dance-project", "https://www.npr.org/2025/09/09/nx-s1-5526923"], "National Theater Project": ["https://www.nefa.org/node/9882", "https://www.nefa.org/node/788"], "MAP Fund": ["https://mapfund.org/about/history", "https://mapfund.org/2024/12/12/announcement-regarding-map-fund-grant-program/"], "Jazz Road": ["https://www.ddcf.org/globalassets/news-and-publications/2018-news-and-publications/ddcf-jazz-road-south-arts-announcement.pdf", "https://www.mellon.org/grant-details/south-arts-inc.-20450733"], "NPN Creation & Development Fund": ["https://npnweb.org/announcing-the-2026-creation-fund-artists/", "https://www.mellon.org/grant-details/national-performance-network-inc.-20446728"], "Artist Relief": ["https://hyperallergic.com/553264/artist-relief/", "https://www.dorisduke.org/grants/what-weve-funded/Grant-Recipients/united-states-artists"], "Dance/NYC Coronavirus Dance Relief Fund": ["https://www.dance.nyc/COVID-19/Relief-Fund/2020"], "Mosaic Network and Fund": ["https://thenytrust.org/collaborative-fund/mosaic-network-and-fund", "https://www.dorisduke.org/grants/what-weve-funded/Grant-Recipients/community-funds-inc"], "Artists Make Technology": ["https://www.mozillafoundation.org/en/what-we-do/artists-make-technology/"], "Technology Infrastructure Grants": ["https://www.dorisduke.org/news/doris-duke-foundation-announces-new-grants-supporting-technology-infrastructure-in-the-performing-arts"], "United States Artists endowment": ["https://news.artnet.com/art-world/united-states-artists-20million-ford-foundation-476891"], "Creative Capital artist grants": ["https://blog.creative-capital.org/2012/04/partnering-with-ddcf-to-bring-a-new-program-to-life/"], "Advancing Indigenous Performance": ["https://www.westarts.org/aip", "https://www.prnewswire.com/news-releases/national-program-to-place-indigenous-artists-center-stage-300681004.html"], "New Music USA Creator Development Fund": ["https://www.newmusicusa.org/?p=410485"], "First Peoples Fund fellowships": ["https://www.dorisduke.org/grants/what-weve-funded/Grant-Recipients/first-peoples-fund1", "https://www.mellon.org/grant-details/first-peoples-fund-20454473"], "Center Stage": ["https://www.nefa.org/node/8087", "https://www.centerstageus.org/node/51765"], "OPT-In for Families": ["https://www.dorisduke.org/news/doris-duke-foundation-launches-new-opt-in-for-families-initiative-to-refocus-the-child-welfare-system-on-prevention"], "Youth and Families Forward Fund": ["https://thenytrust.org/news/youth-and-families-forward-announces-1-4m-in-participatory-grantmaking-to-prevent-harmful-child-welfare-system-practices-in-new-york/", "https://www.hiltonfoundation.org/grant/youth-and-families-forward-fund"], "Think of Us (Audacious Project)": ["https://www.insidephilanthropy.com/home/2023/5/11/an-audacious-effort-to-transform-the-foster-care-system-gets-a-big-funding-boost", "https://www.aecf.org/blog/think-of-us-to-expand-its-efforts-with-investment-from-the-audacious-project"], "Pew Home Visiting research": ["https://www.pewtrusts.org/en/archived-projects/home-visiting-campaign"], "Tribal Nations Conservation Pledge": ["https://www.dorisduke.org/news/doris-duke-foundation-and-partners-announce-over-100-million-for-tribal-led-conservation", "https://news.mongabay.com/2023/04/funders-commit-102-5-million-to-support-tribal-led-conservation-efforts-in-the-u-s/", "https://www.philanthropy.com/news/15-grant-makers-pool-102-5-million-for-indigenous-led-conservation-efforts/"], "Appalachian Landscapes Protection Fund": ["https://www.ddcf.org/grants/Grant-Recipients/open-space-institute/", "https://weconservepa.org/blog/open-space-institute-expands-appalachian-landscapes-protection-fund-to-support-conservation-of-climate-critical-pennsylvania-forests/"], "Pacific NW Resilient Landscapes": ["https://oregoncf.org/community-impact/impact-areas/land-and-nature/pacific-nw-resilient-landscape-initiative/"], "Southeast Resilient Landscapes Fund": ["https://www.openspaceinstitute.org/news/southeast-targeted-for-conservation-funding", "https://www.insidephilanthropy.com/home/2018/9/20/how-a-mix-of-funders-helped-unlock-millions-for-climate-conscious-conservation-in-the-south"], "Land and Climate Grant Program": ["https://landtrustalliance.org/newsroom/press-releases/land-trust-alliance-open-space-institute-award-2024-grants-to-accelerate-climate-planning-nation-wide"], "Landscape Conservation Catalyst Fund": ["https://landscapeconservation.org/news/announcing-the-2023-catalyst-fund-grant-awards/", "https://largelandscapes.org/news/catalyst-fund-2024"], "Terrafirma / Conservation Defense": ["https://landmap.packard.org/?p=41"], "Climate Resilience Fund": ["https://dorisduke.org/grants/what-weve-funded/Grant-Recipients/climate-resilience-fund", "https://www.influencewatch.org/non-profit/climate-resilience-fund/"], "Energy Foundation partnership": ["https://www.ddcf.org/globalassets/news-and-publications/imported-news-and-publications/2007energyfdnpressreleasefinal.pdf"], "Northern Forest Protection Fund": ["https://www.openspaceinstitute.org/news/new-fund-protects-working-forestsand-ecological-preserves-in-the-northern-forest"], "Climate-Smart Forestry": ["https://forests.org/doris-duke-foundation-funding/", "https://www.canr.msu.edu/news/fccp-awarded-funding-to-develop-and-implement-climate-smart-forestry-practices-across-the-us"], "COVID-19 Fund to Retain Clinical Scientists": ["https://www.dorisduke.org/grants/what-weve-funded/Grant-Recipients/covid-19-fund-to-retain-clinical-scientists/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9711869"], "Doris Duke–Damon Runyon Clinical Investigator": ["https://www.eurekalert.org/pub_releases/2010-07/drcr-dra063010.php", "https://www.ddcf.org/grants/Grant-Recipients/2018-csda"], "Pathways for Health Research Collective": ["https://www.dorisduke.org/StrengtheningPathways", "https://dana.org/article/philanthropic-collective-aims-to-improve-disease-prevention-and-care/"], "Health Solutions Science in Action": ["https://site.dorisduke.org/hubfs/MRP/Demonstrating_health_solutions_science_in_action.pdf", "https://dana.org/article/improving-health-requires-more-than-medicine/"], "Humanity AI": ["https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai", "https://www.fordfoundation.org/news-and-stories/news-and-press/news/humanity-ai-announces-more-than-18-million-in-new-grants-to-shape-ai-for-the-public-good/"], "NYC COVID-19 Response & Impact Fund": ["https://www.carnegie.org/news/articles/nyc-covid-19-response-impact-fund-launched-to-support-new-york-city-nonprofit-organizations/", "https://www.mellon.org/news/nyc-covid-19-response-and-impact-fund-issued-usd110m-in-emergency-funds"]};
+const FLAG=new Set(["Dance/NYC Coronavirus Dance Relief Fund", "NPN Creation & Development Fund", "Creative Capital artist grants", "New Music USA Creator Development Fund", "First Peoples Fund fellowships", "Youth and Families Forward Fund", "Think of Us (Audacious Project)", "Pew Home Visiting research", "Terrafirma / Conservation Defense", "Climate-Smart Forestry"]);
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
+const srcBlock=p=>`<div class="src"><b>Sources</b> <span class="tag">quote not yet checked</span><br>${(SRC[p.n]||[p.u]).map(u=>`<a href="${esc(u)}">${esc(host(u))} ↗</a>`).join("<br>")}${FLAG.has(p.n)?`<div class="flag">DDF’s role here comes from a secondary source and still needs confirmation.</div>`:""}</div>`;
+const AREAS=[["All",null],["Arts","arts"],["Environment","env"],["Medical Research","med"],["Child Well-being","child"],["Building Bridges","bridge"],["Foundation-wide","cross"]];
+const CV=Object.fromEntries(AREAS.filter(a=>a[1]).map(a=>[a[0],"var(--"+a[1]+")"]));
+const TN={P:"Pooled fund",C:"Co-funded",K:"Coordinated pledge"};
+const BN={rep:"reported",est:"estimated equal share",nd:"not disclosed"},BS={rep:"reported",est:"estimate",nd:"undisclosed"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=m=>m==null?"Not reported":m>=1000?"$"+(m/1000).toFixed(m>=10000?0:1)+"B":m>=10?"$"+Math.round(m)+"M":m>=1?"$"+m.toFixed(1)+"M":"$"+Math.round(m*1000)+"K";
+const amt=(v,b)=>b==="nd"?"Not disclosed":(b==="est"?"≈":"")+usd(v);
+const S={view:"partners",area:"All",types:new Set(["P","C"]),year:2026,metric:"usd",ties:false,sel:null,prog:null,wmode:"usd",topn:20,ddf:true,fk:null};
+const $=id=>document.getElementById(id);
+const pos={};let sim=null,timer=null;
+const tip=$("tip");
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;moveTip(e)};
+const moveTip=e=>{let x=e.clientX+14,y=e.clientY+14;if(x>innerWidth-310)x=e.clientX-310;if(y>innerHeight-140)y=e.clientY-140;tip.style.left=x+"px";tip.style.top=y+"px"};
+const hideTip=()=>tip.style.opacity=0;
+
+$("tabs").innerHTML=AREAS.map(([a,k])=>`<button class="tab" role="tab" data-a="${a}" aria-selected="${a==="All"}">${k?`<i class="dot" style="background:var(--${k})"></i>`:""}${a}</button>`).join("");
+$("legend").innerHTML=AREAS.filter(a=>a[1]).map(([a,k])=>`<span><i class="dot" style="background:var(--${k})"></i>${a}</span>`).join("")+`<span><b style="font-weight:600;color:var(--ink)">Foundation-wide</b> = initiatives outside DDF’s five program areas: Humanity AI and the NYC COVID-19 fund</span>`;
+$("sklegend").innerHTML=AREAS.filter(a=>a[1]).map(([a,k])=>`<span><i class="sw" style="background:var(--${k});opacity:.55"></i>${a}</span>`).join("")+`<span><i class="sw" style="background:var(--mut);opacity:.6"></i>Reported</span><span><i class="sw" style="background:var(--mut);opacity:.35"></i>Estimated</span><span><i class="sw" style="background:var(--mut);opacity:.14"></i>Not disclosed (minimum width)</span>`;
+$("fl").innerHTML=[...new Set(P.flatMap(p=>p.f))].sort().map(f=>`<option value="${esc(f)}">`).join("");
+
+function view(){
+  const progs=P.filter(p=>(S.area==="All"||p.a===S.area)&&S.types.has(p.t)&&p.y<=S.year);
+  const F={};
+  progs.forEach(p=>p.f.forEach(f=>{(F[f]=F[f]||{id:f,progs:[],usd:0}).progs.push(p);F[f].usd+=p.tot||0}));
+  const fs=Object.values(F);
+  fs.forEach(f=>{f.cnt=f.progs.length;const as=new Set(f.progs.map(p=>p.a));f.area=as.size===1?[...as][0]:null});
+  return {progs,fs};
+}
+const mix=f=>AREAS.slice(1).map(a=>[a[0],f.progs.filter(p=>p.a===a[0]).length]).filter(x=>x[1]);
+const pieBg=f=>{const c=mix(f),t=c.reduce((s,x)=>s+x[1],0);let acc=0;return c.length===1?CV[c[0][0]]:"conic-gradient("+c.map(([a,n])=>{const s=acc;acc+=n/t*360;return `${CV[a]} ${s}deg ${acc}deg`}).join(",")+")"};
+const mval=f=>S.metric==="usd"?f.usd:f.cnt;
+// per-funder shares of each program
+function shares(p){
+  const fl=[DDF,...p.f,...(p.o?[UNN]:[])],k=p.k,kn=Object.values(k).reduce((a,b)=>a+b,0),unk=fl.filter(f=>k[f]==null);
+  let tot=p.tot;if(tot==null&&!unk.length)tot=kn;
+  const rem=tot!=null?Math.max(tot-kn,0):null;
+  return fl.map(f=>k[f]!=null?{f,p,v:k[f],b:"rep"}:rem!=null&&unk.length?{f,p,v:rem/unk.length,b:"est"}:{f,p,v:null,b:"nd"});
+}
+
+function timeline(){
+  const Y0=1999,Y1=2026,n=Y1-Y0,narrow=$("ticks").clientWidth<520;
+  const ap=P.filter(p=>S.area==="All"||p.a===S.area),cnt={};ap.forEach(p=>cnt[p.y]=(cnt[p.y]||0)+1);
+  const mx=Math.max(1,...Object.values(cnt)),w=100/(n+1);
+  const xs=y=>((y-Y0)/n*100).toFixed(3)+"%";
+  let h="",t="";
+  for(let y=Y0;y<=Y1;y++){const c=cnt[y]||0;
+    h+=`<i class="${y<=S.year&&c?"on":""}" data-y="${y}" style="left:${xs(y)};width:calc(${w*0.55}%);height:${c?Math.max(4,30*c/mx):2}px" title="${y}: ${c} program${c===1?"":"s"} started"></i>`;
+    const mj=y%5===0;t+=`<span class="${mj?"mj":""}" style="left:${xs(y)}"></span>`;
+    if((narrow?y%10===0:mj)||y===Y0||y===Y1||y===S.year)if(!(y!==S.year&&Math.abs(y-S.year)<(narrow?4:2)))t+=`<em class="${y===S.year?"cur":""}" style="left:${xs(y)}">${y}</em>`;
+  }
+  $("hist").innerHTML=h;$("ticks").innerHTML=t;
+  $("year").style.setProperty("--p",((S.year-Y0)/n*100)+"%");
+  const shown=ap.filter(p=>p.y<=S.year).length;
+  $("tlc").textContent=`${shown} of ${ap.length} programs · bars show how many started each year`;
+}
+function render(){
+  timeline();
+  const {progs,fs}=view();
+  const known=progs.reduce((s,p)=>s+(p.tot||0),0);
+  const top=[...fs].sort((a,b)=>b.cnt-a.cnt||b.usd-a.usd)[0];
+  $("kpis").innerHTML=[[fs.length,"co-funders"],[progs.length,"programs"],[usd(known),"combined reported size"]].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+  const scope=`${S.area==="All"?"Across all program areas":"In "+esc(S.area)}, through ${S.year}`;
+  if(S.view==="partners"){
+    const ex=top?mix(top).sort((a,b)=>b[1]-a[1]):[];
+    $("howp").innerHTML=`Each circle is a <b>funder</b> that has pooled money with DDF (the teal circle in the middle). <b>Bigger circle</b> = more programs shared with DDF. <b>Thicker line</b> = more money in those programs. <b>Colours</b> show which DDF program areas those programs belong to${top&&ex.length?`: for example, ${esc(top.id)} has ${ex.map(([a,n])=>n+" in "+esc(a)).join(" and ")}, so its circle is split in that proportion`:""}. Click any circle for its programs, sources and website.`;
+    $("h1").textContent="Who the Doris Duke Foundation funds alongside";
+    $("lede").innerHTML=top?`${scope}, DDF has shared ${progs.length} programs with ${fs.length} funders. The most frequent partner is <b>${esc(top.id)}</b>, in ${top.cnt} program${top.cnt>1?"s":""}.`:"No programs match these filters.";
+  }else{
+    $("h1").textContent="Where the pooled money flows";
+    const big=[...progs].sort((a,b)=>(b.tot||0)-(a.tot||0))[0];
+    $("lede").innerHTML=big?`${scope}, ${progs.length} programs drew on ${fs.length} co-funders besides DDF. The largest is <b>${esc(big.n)}</b> at ${usd(big.tot)}. Flow width shows each partner’s money into each program.`:"No programs match these filters.";
+  }
+  $("tt").textContent=`Programs in view (${progs.length})`;
+  const selP=S.view==="partners"?S.prog:(S.fk&&S.fk.startsWith("p:")?S.fk.slice(2):null);
+  $("rows").innerHTML=[...progs].sort((a,b)=>b.y-a.y).map(p=>`<tr data-p="${esc(p.n)}" class="${selP===p.n?"sel":""}"><td data-l="Program"><b style="font-weight:600">${esc(p.n)}</b></td><td data-l="Area"><span style="display:inline-flex;gap:6px;align-items:center"><i class="dot" style="background:${CV[p.a]}"></i>${esc(p.a)}</span></td><td data-l="Structure">${TN[p.t]}</td><td class="n" data-l="Start">${p.y}</td><td class="n" data-l="Program size">${usd(p.tot)}</td><td class="n" data-l="Co-funders">${p.f.length}</td><td data-l="Status">${esc(p.s)}</td><td data-l="Source">${(SRC[p.n]||[p.u]).map(u=>`<a href="${esc(u)}" style="color:var(--hub)" onclick="event.stopPropagation()">${esc(host(u))}</a>`).join("<br>")}${FLAG.has(p.n)?`<br><span class="meta">needs confirmation</span>`:""}</td></tr>`).join("");
+  if(S.view==="partners"){
+    if(S.sel&&!fs.find(f=>f.id===S.sel))S.sel=null;
+    if(S.prog&&!progs.find(p=>p.n===S.prog))S.prog=null;
+    panel(fs,progs);graph(fs,progs);
+  }else flows(progs);
+}
+
+/* ---------- PARTNERS VIEW ---------- */
+function webLink(f){const w=WEB[f];return w?`<a class="web" href="${esc(w)}">Official website ↗</a>${WNOTE[f]?`<div class="via" style="margin:-4px 0 8px">${esc(WNOTE[f])}</div>`:""}`:`<div class="via" style="margin:2px 0 8px">No standalone website found</div>`}
+function panel(fs,progs){
+  const el=$("panel");
+  if(S.sel){
+    const f=fs.find(x=>x.id===S.sel);
+    const co=new Set();f.progs.forEach(p=>p.f.forEach(o=>{if(o!==f.id)co.add(o)}));
+    const as=[...new Set(f.progs.map(p=>p.a))];
+    el.innerHTML=`<button class="back" data-act="clear">← All partners</button><h2>${esc(f.id)}</h2>${webLink(f.id)}
+    <p class="sub">${f.cnt} shared program${f.cnt>1?"s":""} with DDF · ${usd(f.usd)} combined reported size</p>
+    <div class="chips">${as.map(a=>`<span class="chip"><i class="dot" style="background:${CV[a]}"></i>${esc(a)}</span>`).join("")}</div>
+    <button class="jump" data-act="flowf" data-f="${esc(f.id)}">See its money flows in Programs →</button>
+    <p class="why">The ${co.size} other funder${co.size===1?"":"s"} lit up in the network funded the same program${f.cnt>1?"s":""} alongside ${esc(f.id)}.</p>
+    <h3>Programs with DDF, and who else funded them</h3>${f.progs.sort((a,b)=>b.y-a.y).map(p=>prog(p)+`<div class="via" style="margin:-6px 0 6px">Source: ${(SRC[p.n]||[p.u]).map(u=>`<a href="${esc(u)}" style="color:var(--hub)">${esc(host(u))}</a>`).join(", ")}${FLAG.has(p.n)?" · DDF role needs confirmation":""}</div>`+(p.f.length>1?`<div class="chips" style="margin-top:-4px">${p.f.filter(o=>o!==f.id).map(o=>`<button class="chip" data-f="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:`<div class="via" style="margin:-6px 0 6px">No other co-funders besides DDF</div>`)).join("")}`;
+  }else if(S.prog){
+    const p=progs.find(x=>x.n===S.prog);
+    el.innerHTML=`<button class="back" data-act="clear">← All partners</button><h2>${esc(p.n)}</h2><p class="sub">${esc(p.a)} · ${TN[p.t]} · since ${p.y} · ${esc(p.s)}</p><p style="font-size:14px;margin:0 0 6px">${esc(p.d)}</p><p class="sub">Program size: ${usd(p.tot)}</p>${srcBlock(p)}
+    <button class="jump" style="margin-top:10px" data-act="flowp" data-p="${esc(p.n)}">See its money flows in Programs →</button>
+    <h3>Co-funders (${p.f.length})</h3>${p.f.map(o=>`<div class="rank" data-f="${esc(o)}"><span class="nm">${esc(o)}</span><span class="v">${WEB[o]?`<a href="${esc(WEB[o])}" style="color:var(--hub)" onclick="event.stopPropagation()">website ↗</a>`:"no site"}</span></div>`).join("")}`;
+  }else{
+    const r=[...fs].sort((a,b)=>mval(b)-mval(a)||b.cnt-a.cnt).slice(0,15),mx=r.length?mval(r[0])||1:1;
+    el.innerHTML=`<h2>Top partners</h2><p class="sub">Ranked by ${S.metric==="usd"?"combined size of shared programs":"number of shared programs"}. Click one for detail.</p>`+
+    r.map(f=>`<div class="rank" data-f="${esc(f.id)}"><span class="nm"><i class="dot" style="background:${pieBg(f)}"></i>${esc(f.id)}</span><span class="v">${S.metric==="usd"?usd(f.usd):f.cnt+" prog."}</span><div class="bar"><i style="width:${Math.max(2,100*mval(f)/mx)}%"></i></div></div>`).join("")||`<p class="sub">Nothing in view.</p>`;
+  }
+}
+function prog(p){return `<div class="prog"><a href="${esc(p.u)}">${esc(p.n)}</a><div class="meta"><i class="dot" style="background:${CV[p.a]};width:7px;height:7px"></i> ${esc(p.a)} · ${p.y} · ${TN[p.t]} · ${usd(p.tot)}</div></div>`}
+
+function graph(fs,progs){
+  const svg=d3.select("#svg"),box=$("fig"),W=box.clientWidth,H=box.clientHeight,cx=W/2,cy=H/2,R=Math.min(W,H)/2-30;
+  svg.selectAll("*").remove();if(sim)sim.stop();if(!W)return;
+  const hub={id:"DDF",hub:true,fx:cx,fy:cy,r:24};
+  const mx=d3.max(fs,mval)||1;
+  const nodes=[hub,...fs.map(f=>Object.assign(f,{r:4+4*Math.sqrt(f.cnt),x:pos[f.id]?.x??cx+(Math.random()-.5)*R,y:pos[f.id]?.y??cy+(Math.random()-.5)*R}))];
+  const links=fs.map(f=>({source:hub,target:f,k:mval(f)/mx,zero:S.metric==="usd"&&!f.usd}));
+  const ties=[];
+  if(S.ties){const m={};progs.forEach(p=>{for(let i=0;i<p.f.length;i++)for(let j=i+1;j<p.f.length;j++){const k=[p.f[i],p.f[j]].sort().join("|");m[k]=(m[k]||0)+1}});
+    const ix=Object.fromEntries(fs.map(f=>[f.id,f]));Object.entries(m).forEach(([k,c])=>{const [a,b]=k.split("|");if(ix[a]&&ix[b])ties.push({source:ix[a],target:ix[b],c})})}
+  const g=svg.append("g");
+  const tl=g.append("g").selectAll("line").data(ties).join("line").attr("class","tie").attr("stroke-width",d=>Math.min(3,.6*d.c));
+  const el=g.append("g").selectAll("line").data(links).join("line").attr("class","edge").attr("stroke-width",d=>d.zero?1:1+8*Math.sqrt(d.k)).attr("stroke-dasharray",d=>d.zero?"3 4":null);
+  const nd=g.append("g").selectAll("g").data(nodes).join("g").attr("class","node");
+  nd.each(function(d){const s=d3.select(this);
+    if(d.hub){s.append("circle").attr("class","ring").attr("r",d.r).attr("fill","var(--hub)");return}
+    const c=mix(d);
+    if(c.length===1)s.append("circle").attr("r",d.r).attr("fill",CV[c[0][0]]);
+    else s.selectAll("path").data(d3.pie().sort(null).value(x=>x[1])(c)).join("path").attr("d",d3.arc().innerRadius(0).outerRadius(d.r)).attr("fill",a=>CV[a.data[0]]);
+    s.append("circle").attr("class","ring").attr("r",d.r).attr("fill","none")});
+  const labelSet=new Set([...fs].sort((a,b)=>mval(b)-mval(a)||b.cnt-a.cnt).slice(0,W<520?6:12).map(f=>f.id));
+  const lb=g.append("g").selectAll("text").data(nodes).join("text").text(d=>d.hub?DDF:d.id).attr("text-anchor","middle").attr("dy",d=>d.r+14).style("font-weight",d=>d.hub?600:400).style("display",d=>d.hub||labelSet.has(d.id)?null:"none");
+  sim=d3.forceSimulation(nodes)
+    .force("link",d3.forceLink(links).distance(d=>R*(0.95-0.6*Math.sqrt(d.k))).strength(.6))
+    .force("charge",d3.forceManyBody().strength(-30))
+    .force("col",d3.forceCollide(d=>d.r+3))
+    .on("tick",()=>{
+      nodes.forEach(n=>{if(!n.hub){n.x=Math.max(n.r+4,Math.min(W-n.r-4,n.x));n.y=Math.max(n.r+4,Math.min(H-n.r-20,n.y));pos[n.id]={x:n.x,y:n.y}}});
+      el.attr("x1",d=>d.source.x).attr("y1",d=>d.source.y).attr("x2",d=>d.target.x).attr("y2",d=>d.target.y);
+      tl.attr("x1",d=>d.source.x).attr("y1",d=>d.source.y).attr("x2",d=>d.target.x).attr("y2",d=>d.target.y);
+      nd.attr("transform",d=>`translate(${d.x},${d.y})`);lb.attr("x",d=>d.x).attr("y",d=>d.y);
+    });
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<200;i++)sim.tick();sim.on("tick")()}
+  nd.call(d3.drag().filter(e=>!e.button).on("start",(e,d)=>{if(d.hub)return;if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y})
+    .on("drag",(e,d)=>{if(d.hub)return;d.fx=e.x;d.fy=e.y}).on("end",(e,d)=>{if(d.hub)return;if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null}));
+  const focus=ids=>{
+    if(!ids){nd.classed("dim",false);el.classed("dim",false).classed("hot",false);tl.classed("dim",false);lb.style("display",d=>d.hub||labelSet.has(d.id)?null:"none");return}
+    nd.classed("dim",d=>!d.hub&&!ids.has(d.id));el.classed("dim",d=>!ids.has(d.target.id)).classed("hot",d=>ids.has(d.target.id));
+    tl.classed("dim",d=>!(ids.has(d.source.id)&&ids.has(d.target.id)));
+    lb.style("display",d=>d.hub||ids.has(d.id)?null:"none");
+  };
+  const partners=id=>{const s=new Set([id]);fs.find(f=>f.id===id)?.progs.forEach(p=>p.f.forEach(o=>s.add(o)));return s};
+  const base=()=>S.sel?partners(S.sel):S.prog?new Set(P.find(p=>p.n===S.prog).f):null;
+  nd.classed("selnode",d=>d.id===S.sel);
+  const ctx=$("ctx");
+  if(S.sel){const f=fs.find(x=>x.id===S.sel),ps=f.progs.map(p=>p.n),o=partners(S.sel).size-1;
+    ctx.innerHTML=`<b>${esc(S.sel)}</b> (outlined) and the ${o} funder${o===1?"":"s"} who joined it in ${ps.length===1?esc(ps[0]):ps.length+" shared programs"}.`;ctx.hidden=false}
+  else if(S.prog){const p=P.find(x=>x.n===S.prog);ctx.innerHTML=`Highlighting the ${p.f.length} co-funder${p.f.length===1?"":"s"} of <b>${esc(p.n)}</b>.`;ctx.hidden=false}
+  else ctx.hidden=true;
+  nd.on("mouseenter",(e,d)=>{
+    if(d.hub)showTip(e,`<b>${DDF}</b><br>${fs.length} co-funders · ${progs.length} programs`);
+    else{const ps=partners(d.id);focus(ps);showTip(e,`<b>${esc(d.id)}</b><br>${d.cnt} shared program${d.cnt>1?"s":""} · ${usd(d.usd)}<br>${mix(d).map(([a,n])=>esc(a)+" "+n).join(" · ")}<br><span style="opacity:.75">${d.progs.slice(0,4).map(p=>esc(p.n)).join("<br>")}${d.cnt>4?"<br>+"+(d.cnt-4)+" more":""}</span><br><span style="opacity:.75">Lit up: ${ps.size-1} funder${ps.size===2?"":"s"} in the same program${d.cnt>1?"s":""}</span>`)}
+  }).on("mousemove",moveTip)
+    .on("mouseleave",()=>{hideTip();focus(base())})
+    .on("click",(e,d)=>{if(d.hub){S.sel=null;S.prog=null}else{S.sel=d.id;S.prog=null}render()});
+  svg.on("click",e=>{if(e.target.tagName==="svg"&&(S.sel||S.prog)){S.sel=null;S.prog=null;render()}});
+  focus(base());
+}
+
+/* ---------- PROGRAMS VIEW (Sankey) ---------- */
+function flows(progs){
+  const box=$("sk");box.innerHTML="";
+  const W=box.clientWidth;if(!W)return;
+  let rows=progs.flatMap(shares);
+  if(!S.ddf)rows=rows.filter(r=>r.f!==DDF);
+  const knownSum=rows.reduce((s,r)=>s+(r.v||0),0),floor=Math.max(knownSum*0.003,0.05);
+  const val=r=>S.wmode==="cnt"?1:S.wmode==="sqrt"?Math.sqrt(Math.max(r.v??0,floor)):Math.max(r.v??0,floor);
+  // rank partners
+  const tot={};rows.forEach(r=>{if(r.f!==DDF&&r.f!==UNN)tot[r.f]=(tot[r.f]||0)+val(r)});
+  const ranked=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]),keep=new Set(ranked.slice(0,S.topn)),nOther=ranked.length-keep.size;
+  const OTH=`Other funders (${nOther})`;
+  const pid=r=>r.f===DDF||r.f===UNN||keep.has(r.f)?r.f:OTH;
+  const L={};rows.forEach(r=>{const k="f:"+pid(r)+"|p:"+r.p.n;(L[k]=L[k]||{source:"f:"+pid(r),target:"p:"+r.p.n,value:0,rows:[],p:r.p}).value+=val(r);L[k].rows.push(r)});
+  const links=Object.values(L);
+  const pin={};links.forEach(l=>pin[l.p.n]=(pin[l.p.n]||0)+l.value);
+  const pnodes=[...progs].filter(p=>pin[p.n]).sort((a,b)=>AREAS.findIndex(x=>x[0]===a.a)-AREAS.findIndex(x=>x[0]===b.a)||pin[b.n]-pin[a.n]);
+  pnodes.forEach(p=>links.push({source:"p:"+p.n,target:"a:"+p.a,value:pin[p.n],p,area:true}));
+  const fset=[...new Set(links.filter(l=>!l.area).map(l=>l.source))];
+  const order=f=>f==="f:"+DDF?-1e15:f==="f:"+OTH?1e9:f==="f:"+UNN?1e9+1:-tot[f.slice(2)];
+  fset.sort((a,b)=>order(a)-order(b));
+  const areas=AREAS.slice(1).map(a=>a[0]).filter(a=>pnodes.some(p=>p.a===a));
+  const nodes=[...fset.map(id=>({id,kind:"f",name:id.slice(2)})),...pnodes.map(p=>({id:"p:"+p.n,kind:"p",name:p.n,p})),...areas.map(a=>({id:"a:"+a,kind:"a",name:a}))];
+  if(!links.length){box.innerHTML=`<p class="sub" style="padding:24px">No programs match these filters.</p>`;$("skd").innerHTML="";return}
+  const narrow=W<760,ml=narrow?120:190,mr=narrow?96:130;
+  const H=Math.max(460,Math.max(fset.length,pnodes.length)*(narrow?20:22)+40);
+  const sk=d3.sankey().nodeId(d=>d.id).nodeWidth(12).nodePadding(narrow?6:8).nodeSort(null).nodeAlign(d3.sankeyJustify).extent([[ml,10],[W-mr,H-10]]);
+  const G=sk({nodes:nodes.map(d=>({...d})),links:links.map(d=>({...d}))});
+  const svg=d3.select(box).append("svg").attr("height",H).attr("viewBox",`0 0 ${W} ${H}`).attr("role","img").attr("aria-label","Sankey of partner money into DDF programs");
+  const col=l=>CV[l.p.a];
+  const op=l=>{if(l.area)return .22;const b=l.rows.some(r=>r.b==="rep")?"rep":l.rows.some(r=>r.b==="est")?"est":"nd";return b==="rep"?.6:b==="est"?.36:.14};
+  const lk=svg.append("g").selectAll("path").data(G.links).join("path").attr("class","lk").attr("d",d3.sankeyLinkHorizontal()).attr("stroke",col).attr("stroke-opacity",op).attr("stroke-width",d=>Math.max(1,d.width));
+  const nfill=d=>d.kind==="f"?(d.name===DDF?"var(--hub)":"var(--mut)"):d.kind==="p"?CV[d.p.a]:CV[d.name];
+  const sn=svg.append("g").selectAll("rect").data(G.nodes).join("rect").attr("class","sn").attr("x",d=>d.x0).attr("y",d=>d.y0).attr("width",d=>d.x1-d.x0).attr("height",d=>Math.max(1.5,d.y1-d.y0)).attr("fill",nfill).attr("rx",2);
+  const nv=d=>{const rs=d.kind==="f"?rows.filter(r=>pid(r)===d.name):d.kind==="p"?rows.filter(r=>r.p===d.p&&(S.ddf||r.f!==DDF)):rows.filter(r=>r.p.a===d.name);const s=rs.reduce((a,r)=>a+(r.v||0),0),nd=rs.some(r=>r.b==="nd");return {s,nd,n:new Set(rs.map(r=>r.p.n)).size}};
+  const trunc=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
+  svg.append("g").selectAll("text").data(G.nodes).join("text")
+    .attr("x",d=>d.kind==="f"?d.x0-6:d.kind==="p"?d.x1+6:d.x1+6).attr("y",d=>(d.y0+d.y1)/2).attr("dy","0.35em")
+    .attr("text-anchor",d=>d.kind==="f"?"end":"start")
+    .style("font-weight",d=>d.kind!=="p"||d.name===DDF?600:400)
+    .text(d=>{if(d.kind==="p")return trunc(d.name,narrow?18:30)+(d.p.tot!=null?" · "+usd(d.p.tot):"");return trunc(d.name,d.kind==="f"?(narrow?17:28):16)});
+  // interaction
+  const upd=()=>{
+    const f=S.fk;
+    if(!f){lk.attr("stroke-opacity",op);sn.attr("opacity",1);return}
+    const on=new Set([f]);
+    G.links.forEach(l=>{if(l.source.id===f||l.target.id===f){on.add(l.source.id);on.add(l.target.id)}});
+    if(f.startsWith("f:"))G.links.forEach(l=>{if(l.area&&on.has(l.source.id))on.add(l.target.id)});
+    if(f.startsWith("a:"))G.links.forEach(l=>{if(!l.area&&on.has(l.target.id))on.add(l.source.id)});
+    const hit=l=>(l.source.id===f||l.target.id===f)||(f.startsWith("f:")&&l.area&&on.has(l.source.id))||(f.startsWith("a:")&&!l.area&&on.has(l.target.id));
+    lk.attr("stroke-opacity",l=>hit(l)?Math.min(.85,op(l)+.25):.04);sn.attr("opacity",d=>on.has(d.id)?1:.25);
+  };
+  let hov=null;
+  const setF=id=>{const prev=S.fk;S.fk=id;upd();S.fk=prev};
+  lk.on("mouseenter",(e,l)=>{
+    if(l.area)showTip(e,`<b>${esc(l.p.n)}</b> → ${esc(l.p.a)}<br>${usd(l.p.tot)} program size`);
+    else showTip(e,`<b>${esc(l.source.name)}</b> → <b>${esc(l.p.n)}</b><br>${l.rows.slice(0,6).map(r=>`${l.source.name.startsWith("Other funders")?esc(r.f)+": ":""}${amt(r.v,r.b)} <span style="opacity:.7">(${BN[r.b]})</span>`).join("<br>")}${l.rows.length>6?"<br>+"+(l.rows.length-6)+" more":""}`);
+  }).on("mousemove",moveTip).on("mouseleave",hideTip);
+  sn.on("mouseenter",(e,d)=>{const v=nv(d);setF(d.id);showTip(e,`<b>${esc(d.name)}</b><br>${v.s?(v.nd?"at least ":"")+usd(v.s):"Amount not disclosed"} · ${v.n} program${v.n===1?"":"s"}${d.kind==="f"&&d.name.startsWith("Other funders")?"<br><span style='opacity:.7'>Use “Partners shown” to list them</span>":""}`)})
+    .on("mousemove",moveTip).on("mouseleave",()=>{hideTip();upd()})
+    .on("click",(e,d)=>{S.fk=S.fk===d.id?null:d.id;upd();detail(rows,pid,keep)});
+  upd();detail(rows,pid,keep);
+}
+function detail(rows,pid,keep){
+  const el=$("skd"),f=S.fk;
+  const tag=b=>`<span class="tag">${BS[b]}</span>`;
+  if(f&&f.startsWith("p:")){
+    const p=P.find(x=>x.n===f.slice(2)),rs=shares(p).filter(r=>S.ddf||r.f!==DDF);
+    el.innerHTML=`<button class="back" data-act="skclear">← Overview</button><h2>${esc(p.n)}</h2><p class="sub">${esc(p.a)} · ${TN[p.t]} · since ${p.y} · ${esc(p.s)}</p><p style="font-size:14px;margin:0 0 6px">${esc(p.d)}</p><p class="sub">Program size: ${usd(p.tot)}</p>${srcBlock(p)}
+    <button class="jump" style="margin-top:10px" data-act="netp" data-p="${esc(p.n)}">Open in partner network →</button>
+    <h3>Who put money in</h3>${rs.sort((a,b)=>(b.v||0)-(a.v||0)).map(r=>`<div class="rank" ${r.f!==DDF&&r.f!==UNN?`data-f="${esc(r.f)}"`:""}><span class="nm">${r.f===DDF?`<i class="dot" style="background:var(--hub)"></i>`:""}${esc(r.f)}</span><span class="v">${amt(r.v,r.b)} ${tag(r.b)}</span>${WEB[r.f]?`<a class="via" style="grid-column:1/-1;margin:0;color:var(--hub)" href="${esc(WEB[r.f])}" onclick="event.stopPropagation()">website ↗</a>`:""}</div>`).join("")}`;
+  }else if(f&&f.startsWith("f:")&&!f.startsWith("f:Other funders")){
+    const name=f.slice(2),rs=rows.filter(r=>r.f===name),s=rs.reduce((a,r)=>a+(r.v||0),0);
+    el.innerHTML=`<button class="back" data-act="skclear">← Overview</button><h2>${esc(name)}</h2>${name===DDF?"":webLink(name)}
+    <p class="sub">${rs.length} program${rs.length===1?"":"s"} in view · ${s?(rs.some(r=>r.b==="nd")?"at least ":"")+usd(s):"amounts not disclosed"}</p>
+    ${name!==DDF&&name!==UNN?`<button class="jump" data-act="netf" data-f="${esc(name)}">Open in partner network →</button>`:""}
+    <h3>Money into each program</h3>${rs.sort((a,b)=>(b.v||0)-(a.v||0)).map(r=>`<div class="rank" data-pp="${esc(r.p.n)}"><span class="nm"><i class="dot" style="background:${CV[r.p.a]}"></i>${esc(r.p.n)}</span><span class="v">${amt(r.v,r.b)} ${tag(r.b)}</span></div>`).join("")}`;
+  }else{
+    // overview: biggest programs by size
+    const ps=[...new Set(rows.map(r=>r.p))].sort((a,b)=>(b.tot||0)-(a.tot||0)).slice(0,12),mx=ps[0]?.tot||1;
+    el.innerHTML=`<h2>${f&&f.startsWith("a:")?esc(f.slice(2)):"Largest programs"}</h2><p class="sub">Hover a flow to see the amount and whether it is reported or estimated. Click a partner or program to pin it.</p>`+
+    ps.filter(p=>!f||!f.startsWith("a:")||p.a===f.slice(2)).map(p=>`<div class="rank" data-pp="${esc(p.n)}"><span class="nm"><i class="dot" style="background:${CV[p.a]}"></i>${esc(p.n)}</span><span class="v">${usd(p.tot)}</span><div class="bar"><i style="width:${p.tot?Math.max(2,100*p.tot/mx):0}%;background:${CV[p.a]}"></i></div></div>`).join("");
+  }
+}
+
+/* ---------- controls ---------- */
+function setView(v){
+  S.view=v;document.querySelectorAll(".vbtn").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+  $("vpartners").hidden=v!=="partners";$("vprograms").hidden=v!=="programs";$("nctrl").hidden=v!=="partners";$("sctrl").hidden=v!=="programs";
+  try{history.replaceState(null,"","#"+v)}catch(e){}
+  render();
+}
+document.querySelector(".views").onclick=e=>{const b=e.target.closest(".vbtn");if(b)setView(b.dataset.v)};
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;S.area=b.dataset.a;S.sel=null;S.prog=null;S.fk=null;document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));render()};
+$("wmode").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.wmode=b.dataset.w;$("wmode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
+$("topn").onchange=e=>{S.topn=+e.target.value;render()};
+$("hist").onclick=e=>{const b=e.target.closest("[data-y]");if(!b)return;S.year=+b.dataset.y;$("year").value=S.year;$("yrv").textContent=S.year;render()};
+$("year").oninput=e=>{S.year=+e.target.value;$("yrv").textContent=S.year;render()};
+$("q").onchange=e=>{const v=e.target.value.trim().toLowerCase();const fs=view().fs;const f=fs.find(x=>x.id.toLowerCase()===v)||fs.find(x=>x.id.toLowerCase().includes(v));if(f&&v){S.sel=f.id;S.prog=null;render()}};
+$("play").onclick=()=>{
+  if(timer){clearInterval(timer);timer=null;$("play").textContent="▶";return}
+  if(S.year>=2026)S.year=1999;$("play").textContent="❚❚";
+  timer=setInterval(()=>{S.year++;$("year").value=S.year;$("yrv").textContent=S.year;render();if(S.year>=2026){clearInterval(timer);timer=null;$("play").textContent="▶"}},650);
+  $("year").value=S.year;$("yrv").textContent=S.year;render();
+};
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-act]");
+  if(a){const act=a.dataset.act;
+    if(act==="clear"){S.sel=null;S.prog=null;render()}
+    else if(act==="skclear"){S.fk=null;render()}
+    else if(act==="flowf"){S.fk="f:"+a.dataset.f;if(S.topn<999){S.topn=999;$("topn").value="999"}setView("programs")}
+    else if(act==="flowp"){S.fk="p:"+a.dataset.p;setView("programs")}
+    else if(act==="netf"){S.sel=a.dataset.f;S.prog=null;setView("partners")}
+    else if(act==="netp"){S.prog=a.dataset.p;S.sel=null;setView("partners")}
+    return}
+  const inPanel=e.target.closest("#panel"),inCard=e.target.closest("#skd");
+  if(inPanel){const f=e.target.closest("[data-f]");if(f){S.sel=f.dataset.f;S.prog=null;render()}}
+  if(inCard){const f=e.target.closest("[data-f]"),pp=e.target.closest("[data-pp]");
+    if(f){S.fk="f:"+f.dataset.f;if(S.topn<999){S.topn=999;$("topn").value="999"}render()}else if(pp){S.fk="p:"+pp.dataset.pp;render()}}
+});
+$("rows").onclick=e=>{const r=e.target.closest("tr");if(!r)return;const p=r.dataset.p;
+  if(S.view==="partners"){S.prog=S.prog===p?null:p;S.sel=null;render();$("fig").scrollIntoView({behavior:"smooth",block:"center"})}
+  else{S.fk=S.fk==="p:"+p?null:"p:"+p;render();$("sk").scrollIntoView({behavior:"smooth",block:"start"})}};
+let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(render,150)});ro.observe($("fig"));ro.observe($("sk"));
+const h=(location.hash||"").slice(1);
+setView(h==="programs"?"programs":"partners");
+}
+</script>
+
+</body></html>
